@@ -1,5 +1,5 @@
 Name:		ksc
-Version:	0.9.22
+Version:	0.11.0
 Release:	1%{?dist}
 Summary:	Kernel source code checker
 Group:		Development/Tools
@@ -40,6 +40,12 @@ install -D ksc.1 %{buildroot}%{_mandir}/man1/ksc.1
 %{python_sitelib}/ksc-%{version}*.egg-info
 
 %changelog
+* Wed Jan 2 2019 Čestmír Kalina <ckalina@redhat.com> - 0.11.0-1
+- Resolves: rhbz#1657406 - Backport RHEL8 ksc bugfixes into RHEL7
+
+* Fri Sep 7 2018 Cestmir Kalina <ckalina@redhat.com> - 0.10.0-1
+- Resolves: #1623320
+
 * Wed Dec 13 2017 Martin Lacko <mlacko@redhat.com> - 0.9.22-1
 - Resolves: #1524779
 
