@@ -1,6 +1,6 @@
 Name:		ksc
-Version:	1.6
-Release:	2%{?dist}
+Version:	1.7
+Release:	1%{?dist}
 Summary:	Kernel source code checker
 Group:		Development/Tools
 AutoReqProv:	no
@@ -9,7 +9,7 @@ URL:		http://www.redhat.com/
 Source0:	ksc-%{version}.tar.gz
 BuildArch:	noarch
 %{?__python3:Requires: %{__python3}}
-Requires:	kernel-abi-whitelists
+Requires:	(kernel-abi-whitelists or kernel-abi-stablelists)
 Requires:	kmod
 Requires:	binutils
 Requires:	kernel-devel
@@ -40,6 +40,9 @@ install -D ksc.1 %{buildroot}%{_mandir}/man1/ksc.1
 %{python3_sitelib}/ksc-%{version}*.egg-info
 
 %changelog
+* Tue Jan 05 2021 Čestmír Kalina <ckalina@redhat.com> - 1.7-1
+- Resolves: #1886901 Avoid divisive language
+- Resolves: #1912506 File bugs with Tracking keyword by default
 * Wed Nov 06 2019 Čestmír Kalina <ckalina@redhat.com> - 1.6-2
 - Resolves: #1729039 Extend ksc output to include environment metadata
 - (OSCI) Add kmod to Makefile-generated Requires
