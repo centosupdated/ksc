@@ -1,12 +1,12 @@
 Name:		ksc
-Version:	1.7
-Release:	1%{?dist}
+Version:	1.8
+Release:	3%{?dist}
 Summary:	Kernel source code checker
 Group:		Development/Tools
 AutoReqProv:	no
 License:	GPLv2+
 URL:		http://www.redhat.com/
-Source0:	ksc-%{version}.tar.gz
+Source0:	ksc-%{version}-%{release}.tar.gz
 BuildArch:	noarch
 %{?__python3:Requires: %{__python3}}
 Requires:	(kernel-abi-whitelists or kernel-abi-stablelists)
@@ -40,6 +40,9 @@ install -D ksc.1 %{buildroot}%{_mandir}/man1/ksc.1
 %{python3_sitelib}/ksc-%{version}*.egg-info
 
 %changelog
+* Mon May 17 2021 Čestmír Kalina <ckalina@redhat.com> - 1.8-3
+- Resolves: #1954340 ksc: i18n issues,
+- Add release to Source0
 * Tue Jan 05 2021 Čestmír Kalina <ckalina@redhat.com> - 1.7-1
 - Resolves: #1886901 Avoid divisive language
 - Resolves: #1912506 File bugs with Tracking keyword by default
