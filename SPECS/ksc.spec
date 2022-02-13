@@ -1,11 +1,11 @@
 Name:		ksc
-Version:	1.8
-Release:	3%{?dist}
+Version:	1.9
+Release:	1%{?dist}
 Summary:	Kernel source code checker
 Group:		Development/Tools
 AutoReqProv:	no
 License:	GPLv2+
-URL:		http://www.redhat.com/
+URL:		https://github.com/RedHatOfficial/ksc
 Source0:	ksc-%{version}-%{release}.tar.gz
 BuildArch:	noarch
 %{?__python3:Requires: %{__python3}}
@@ -25,14 +25,15 @@ A kernel module source code checker to find usage of non whitelist symbols
 %setup -q
 
 %build
-%{__python3} setup.py build
+%py3_build
 
 %install
 %{__python3} setup.py install -O1 --root %{buildroot}
 install -D ksc.1 %{buildroot}%{_mandir}/man1/ksc.1
 
 %files
-%doc README COPYING PKG-INFO
+%license COPYING
+%doc README PKG-INFO
 %{_bindir}/ksc
 %{_datadir}/ksc
 %{_mandir}/man1/ksc.*
@@ -40,6 +41,9 @@ install -D ksc.1 %{buildroot}%{_mandir}/man1/ksc.1
 %{python3_sitelib}/ksc-%{version}*.egg-info
 
 %changelog
+* Fri Feb 11 2022 Čestmír Kalina <ckalina@redhat.com> - 1.9-1
+- Resolves: #2043450 ksc: Support Authorization header in bugzilla API
+- Rebase to latest ksc release
 * Mon May 17 2021 Čestmír Kalina <ckalina@redhat.com> - 1.8-3
 - Resolves: #1954340 ksc: i18n issues,
 - Add release to Source0
