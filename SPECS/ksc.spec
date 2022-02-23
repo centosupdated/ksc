@@ -1,12 +1,12 @@
 Name:		ksc
 Version:	1.9
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	Kernel source code checker
 Group:		Development/Tools
 AutoReqProv:	no
 License:	GPLv2+
 URL:		https://github.com/RedHatOfficial/ksc
-Source0:	ksc-%{version}-%{release}.tar.gz
+Source0:	ksc-%{version}.tar.gz
 BuildArch:	noarch
 %{?__python3:Requires: %{__python3}}
 Requires:	(kernel-abi-whitelists or kernel-abi-stablelists)
@@ -17,12 +17,14 @@ Requires:	python3-magic
 Requires:	python3-requests
 BuildRequires:	python3-devel
 BuildRequires:	python3-setuptools
+Patch0:		Replace-python3-with-platform-python.patch
 
 %description
 A kernel module source code checker to find usage of non whitelist symbols
 
 %prep
 %setup -q
+%patch0 -p1
 
 %build
 %py3_build
@@ -41,6 +43,9 @@ install -D ksc.1 %{buildroot}%{_mandir}/man1/ksc.1
 %{python3_sitelib}/ksc-%{version}*.egg-info
 
 %changelog
+* Mon Feb 21 2022 Čestmír Kalina <ckalina@redhat.com> - 1.9-2
+- Resolves: #2043450 ksc: Support Authorization header in bugzilla API
+- Use platform-python in place of python3
 * Fri Feb 11 2022 Čestmír Kalina <ckalina@redhat.com> - 1.9-1
 - Resolves: #2043450 ksc: Support Authorization header in bugzilla API
 - Rebase to latest ksc release
